@@ -3,7 +3,7 @@ name: Build Attendance APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "fix/working-apk" ]
 
 jobs:
   build:
@@ -21,7 +21,14 @@ jobs:
       - name: Build debug APK
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleDebug
+          ./gradlew --no-daemon clean assembleDebug
+      - name: Verify APK contents
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -l "$APK" | grep -q "assets/index.html"
+          unzip -l "$APK" | grep -q "classes.dex"
+          echo "APK contains the app HTML and compiled Android code."
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
