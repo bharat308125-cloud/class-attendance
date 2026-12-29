@@ -1,0 +1,9 @@
+Class Attendance app update
+
+- Replaced app/src/main/assets/index.html with the newly supplied index.html.
+- Kept applicationId and namespace: com.example.classattendance
+- Kept WebView storage enabled and the app's local HTML loading location.
+- New Android versionCode: 2; versionName: 2.0
+- Both the previous project and the new HTML use localStorage key att-v2.
+
+IMPORTANT: Install as an update over the existing app; do not uninstall the old app or clear its storage. The APK must be signed with the same signing key as the currently installed APK. If the existing APK was built on a different temporary GitHub Actions runner using its generated debug key, a new runner may produce a different signature and Android will reject the update. In that case, use the original signing keystore or first export/backup app data and plan a data migration before reinstalling.
